@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "operations": [
+    {
+      "op": "create_table",
+      "table": "boxes",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "name": "wallet",
+          "type": "string"
+        },
+        {
+          "name": "price",
+          "type": "integer"
+        },
+        {
+          "name": "profit",
+          "type": "integer"
+        },
+        {
+          "name": "client",
+          "type": "string"
+        },
+        {
+          "name": "secret",
+          "type": "string"
+        },
+        {
+          "name": "state",
+          "type": "string"
+        },
+        {
+          "name": "issued",
+          "type": "integer"
+        },
+        {
+          "name": "redirect",
+          "type": "string"
+        },
+        {
+          "name": "access",
+          "type": "string"
+        },
+        {
+          "name": "refresh",
+          "type": "string"
+        },
+        {
+          "name": "device",
+          "type": "string"
+        },
+        {
+          "name": "playlists",
+          "type": "string"
+        },
+        {
+          "name": "sequence",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "op": "create_table",
+      "table": "orders",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "name": "box_id",
+          "type": "string"
+        },
+        {
+          "name": "wallet",
+          "type": "string"
+        },
+        {
+          "name": "sats",
+          "type": "integer"
+        },
+        {
+          "name": "song",
+          "type": "string"
+        },
+        {
+          "name": "hash",
+          "type": "string"
+        },
+        {
+          "name": "stage",
+          "type": "string"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        },
+        {
+          "name": "created",
+          "type": "integer"
+        }
+      ]
+    }
+  ]
+}

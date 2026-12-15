@@ -1,0 +1,362 @@
+{
+  "id": "songqueue",
+  "name": "Song Queue",
+  "short_description": "Select tracks from Spotify playlists and queue settled Lightning requests.",
+  "tile": "/ext-assets/songqueue/assets/icon.png",
+  "version": "0.1.0",
+  "min_lnbits_version": "1.7.1",
+  "warning": "Requires LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e. Released 1.7.1 lacks atomic extension storage.",
+  "extension_type": "wasm",
+  "contributors": [
+    {
+      "name": "Ben Arc",
+      "uri": "mailto:ben@lnbits.com",
+      "role": "Developer"
+    },
+    {
+      "name": "Daniel Pyrathon",
+      "uri": "https://twitter.com/pirosb3/status/1056263089128161280",
+      "role": "Original Idea"
+    },
+    {
+      "name": "talvasconcelos",
+      "uri": "https://github.com/talvasconcelos",
+      "role": "Developer"
+    },
+    {
+      "name": "stick",
+      "uri": "https://github.com/prusnak",
+      "role": "Developer"
+    },
+    {
+      "name": "ssurfertuga",
+      "uri": "https://github.com/ssurfertuga",
+      "role": "Developer"
+    }
+  ],
+  "license": "MIT",
+  "wasm": {
+    "module": "wasm/songqueue.wasm",
+    "wit": "wasm/songqueue.wit",
+    "world": "songqueue",
+    "exports": [
+      {
+        "name": "list-wallets",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "boxes",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "create-box",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "update-box",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "delete-box",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "authorize",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "options",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "orders",
+        "visibility": "authenticated",
+        "sync": true
+      },
+      {
+        "name": "callback",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "display",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "tracks",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "queue",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "buy",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "check",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "record-payment",
+        "visibility": "event",
+        "sync": true
+      },
+      {
+        "name": "recover",
+        "visibility": "event",
+        "sync": true
+      }
+    ]
+  },
+  "ui_routes": [
+    {
+      "path": "/songqueue",
+      "auth": "user",
+      "entrypoint": "ui/index.html"
+    },
+    {
+      "path": "/songqueue/{box_id}",
+      "auth": "public",
+      "entrypoint": "ui/index.html",
+      "path_params": {
+        "box_id": "box_id"
+      }
+    }
+  ],
+  "api_routes": [
+    {
+      "method": "GET",
+      "path": "/wallets",
+      "export": "list-wallets",
+      "auth": "user",
+      "response_mode": "http"
+    },
+    {
+      "method": "GET",
+      "path": "/boxes",
+      "export": "boxes",
+      "auth": "user",
+      "response_mode": "http"
+    },
+    {
+      "method": "POST",
+      "path": "/boxes",
+      "export": "create-box",
+      "auth": "user",
+      "response_mode": "http"
+    },
+    {
+      "method": "PUT",
+      "path": "/boxes/{box_id}",
+      "export": "update-box",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/boxes/{box_id}",
+      "export": "delete-box",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/boxes/{box_id}/authorize",
+      "export": "authorize",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/boxes/{box_id}/options",
+      "export": "options",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/boxes/{box_id}/orders",
+      "export": "orders",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/spotify/cb/{box_id}",
+      "export": "callback",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id"
+      },
+      "ownerContext": {
+        "table": "boxes",
+        "idParam": "box_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/jb/{box_id}",
+      "export": "display",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id"
+      },
+      "ownerContext": {
+        "table": "boxes",
+        "idParam": "box_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/jb/playlist/{box_id}/{playlist_id}",
+      "export": "tracks",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id",
+        "playlist_id": "playlist_id"
+      },
+      "ownerContext": {
+        "table": "boxes",
+        "idParam": "box_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/jb/queue/{box_id}",
+      "export": "queue",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id"
+      },
+      "ownerContext": {
+        "table": "boxes",
+        "idParam": "box_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/jb/invoice/{box_id}/{song_id}",
+      "export": "buy",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id",
+        "song_id": "song_id"
+      },
+      "ownerContext": {
+        "table": "boxes",
+        "idParam": "box_id"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/jb/status/{order_id}",
+      "export": "check",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "order_id": "order_id"
+      },
+      "ownerContext": {
+        "table": "orders",
+        "idParam": "order_id"
+      }
+    }
+  ],
+  "permissions": [
+    {
+      "id": "ext.storage.read",
+      "description": "Read boxes, credentials and paid requests within one owner."
+    },
+    {
+      "id": "ext.storage.write",
+      "description": "Save playlists, single-use OAuth state and request history."
+    },
+    {
+      "id": "ext.storage.transaction",
+      "description": "Credit each payment once and reserve playback before dispatch."
+    },
+    {
+      "id": "wallet.list",
+      "description": "Choose an owned receiving wallet."
+    },
+    {
+      "id": "utils.basic",
+      "description": "Verify incoming invoice identifiers and amounts."
+    },
+    {
+      "id": "wallet.create_invoice_public",
+      "description": "Bill the saved receiving wallet for one selection.",
+      "policies": [
+        {
+          "table": "orders",
+          "wallet_field": "wallet"
+        }
+      ]
+    },
+    {
+      "id": "wallet.invoice_status",
+      "description": "Check payment against the original order."
+    },
+    {
+      "id": "http.request",
+      "description": "Exchange Spotify credentials and request playback.",
+      "policies": [
+        {
+          "host": "https://accounts.spotify.com"
+        },
+        {
+          "host": "https://api.spotify.com"
+        }
+      ]
+    },
+    {
+      "id": "scheduler.user",
+      "description": "Recover paid requests when the browser closes.",
+      "policies": [
+        {
+          "handler": "recover",
+          "cron_expression": "* * * * *",
+          "timezone": "UTC",
+          "max_jobs_per_user": 1
+        }
+      ]
+    }
+  ],
+  "events": {
+    "onInvoicePaid": "record-payment"
+  }
+}
