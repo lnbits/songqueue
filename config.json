@@ -119,6 +119,16 @@
         "name": "recover",
         "visibility": "event",
         "sync": true
+      },
+      {
+        "name": "cover",
+        "visibility": "public",
+        "sync": true
+      },
+      {
+        "name": "confirm",
+        "visibility": "authenticated",
+        "sync": true
       }
     ]
   },
@@ -294,6 +304,31 @@
         "table": "orders",
         "idParam": "order_id"
       }
+    },
+    {
+      "method": "GET",
+      "path": "/jb/cover/{box_id}/{image_id}",
+      "export": "cover",
+      "auth": "public",
+      "response_mode": "http",
+      "path_params": {
+        "box_id": "box_id",
+        "image_id": "image_id"
+      },
+      "ownerContext": {
+        "table": "boxes",
+        "idParam": "box_id"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/orders/{order_id}/confirm",
+      "export": "confirm",
+      "auth": "user",
+      "response_mode": "http",
+      "path_params": {
+        "order_id": "order_id"
+      }
     }
   ],
   "permissions": [
@@ -333,13 +368,16 @@
     },
     {
       "id": "http.request",
-      "description": "Exchange Spotify credentials and request playback.",
+      "description": "Exchange Spotify credentials, display album images and request playback.",
       "policies": [
         {
           "host": "https://accounts.spotify.com"
         },
         {
           "host": "https://api.spotify.com"
+        },
+        {
+          "host": "https://i.scdn.co"
         }
       ]
     },

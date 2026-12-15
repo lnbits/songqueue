@@ -5,7 +5,7 @@ interface host {
     method: string,
     url: string,
     headers: list<tuple<string, string>>,
-    body: option<string>
+    body: option<string>, response-encoding: option<string>
   }
 
   record http-response-data {
@@ -98,4 +98,6 @@ world songqueue {
   export check: func(input: string) -> string;
   export record-payment: func(input: string) -> string;
   export recover: func(input: string) -> string;
+  export cover: func(input: string) -> string;
+  export confirm: func(input: string) -> string;
 }
