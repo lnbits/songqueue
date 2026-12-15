@@ -46,3 +46,5 @@ See the [checklist](CHECKLIST.md). The last command builds and tests the actual 
 For a release, update version metadata and lockfiles, run the checks above, verify main CI, then tag that exact commit with the corresponding v-prefixed version. Actions tests the ZIP once and forwards it with its checksum and notes to the release job. Verify anonymous asset downloads against the tested artifact.
 
 The templates and icon derive from the original MIT extension. Author credits are preserved in the manifest and interface.
+
+See [third-party notices](THIRD_PARTY_LICENSE) for the LNbits bridge and WIT adaptations.

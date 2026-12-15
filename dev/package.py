@@ -19,7 +19,7 @@ if any(prefix in component for prefix in (b"/Users/", b"/home/")):
 dist = Path("dist")
 dist.mkdir(exist_ok=True)
 path = dist / f"{name}-{version}.zip"
-files = [Path("config.json"), Path("LICENSE"), Path(config["wasm"]["module"]),
+files = [Path("config.json"), Path("LICENSE"), Path("THIRD_PARTY_LICENSE"), Path(config["wasm"]["module"]),
          Path(config["wasm"]["wit"])]
 if config.get("openapi"):
     files.append(Path(config["openapi"]))
