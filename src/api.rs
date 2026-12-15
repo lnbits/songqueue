@@ -118,7 +118,7 @@ pub fn options(v: Value) -> Result {
 pub fn orders(v: Value) -> Result {
     let rows: Vec<Order> = page(
         "orders",
-        json!({"box_id":load(&v)?.id}),
+        json!({"box_id":load(&v)?.id,"stage":"submitting"}),
         "created",
         100,
         0,

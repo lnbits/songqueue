@@ -1,0 +1,13 @@
+body { background: transparent !important }
+#songqueue { padding: 24px }
+@media (max-width:599px) { #songqueue { padding: 24px 16px } }
+.body--light #songqueue .q-card { background-color:rgba(255,255,255,.96)!important }
+.break-url {word-break:break-all}
+canvas {max-width:100%;height:auto!important}
+[data-layout="headline"] { font-size: 22px }
+[data-layout="songs"] { max-height: 300px }
+[data-layout="queue"] { max-height: calc(300px + 56px) }
+[data-layout="cover"] { width: 100px }
+[data-layout="title"] { font-size: 20px }
+[data-layout="artist"] { font-size: 15px }
+[data-layout="warning"] { font-size: 20rem }

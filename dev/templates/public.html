@@ -1,0 +1,188 @@
+<q-spinner v-if="connecting"/><div v-else-if="!connected">
+<div class="row q-col-gutter-md justify-center">
+  <div class="col-12 col-md-7 col-lg-6 q-gutter-y-md">
+    <q-card class="q-pa-lg">
+      <q-card-section class="q-pa-none">
+        <center>
+          <h3 class="q-my-none">Jukebox error</h3>
+          <br />
+          <q-icon
+            name="warning"
+            class="text-grey"
+            data-layout="warning"
+          ></q-icon>
+
+          <h5 class="q-my-none">
+            Ask the host to turn on the device and launch spotify
+          </h5>
+          <br />
+        </center>
+      </q-card-section>
+    </q-card>
+  </div>
+</div>
+</div><div v-else>
+<div>
+  <div class="row q-col-gutter-md justify-center">
+    <div class="col-12 col-sm-6 col-md-5 col-lg-4">
+      <q-card class="my-card" flat bordered>
+        <q-card-section horizontal>
+          <q-card-section class="q-pt-xs">
+            <div class="text-overline">Currently playing</div>
+            <div v-if="currentPlay">
+
+              <div class="text-h5 q-mt-sm q-mb-xs">{{ currentPlay.name }}</div>
+              <div class="text-caption text-grey">{{ currentPlay.artist }}</div>
+
+            </div>
+          </q-card-section>
+
+          <q-card-section class="col-5 flex q-ml-auto">
+            <q-img class="rounded-borders" v-if="currentPlay.cover" :src="currentPlay.cover" />
+          </q-card-section>
+        </q-card-section>
+      </q-card>
+    </div>
+  </div>
+
+  <div class="row q-col-gutter-md q-mt-lg">
+    <div class="col-12 col-md-6">
+      <q-card>
+        <q-card-section>
+          <p data-layout="headline">Pick a song</p>
+          <q-select
+            outlined
+            v-model="playlist" option-label="name" option-value="id" emit-value map-options
+            :options="playlists"
+            label="playlists"
+            @update:model-value="selectPlaylist"
+          >
+          </q-select>
+        </q-card-section>
+        <q-card-section class="q-pa-none">
+          <q-separator></q-separator>
+          <q-item
+            v-if="loading"
+            v-for="k, i in Array.from(Array(5))"
+            :key="i"
+          >
+            <q-item-section>
+              <q-item-label>
+                <q-skeleton type="text"></q-skeleton>
+              </q-item-label>
+              <q-item-label caption>
+                <q-skeleton type="text" width="65%"></q-skeleton>
+              </q-item-label>
+            </q-item-section>
+          </q-item>
+          <q-item v-if="!loading && !filteredPlaylist.length">No songs found</q-item>
+          <q-virtual-scroll
+            data-layout="songs"
+            :items="filteredPlaylist"
+            separator
+          >
+            <template v-slot="{ item, index }">
+              <q-item
+                :key="index"
+                dense
+                clickable
+                v-ripple
+                @click="payForSong(item)"
+              >
+                <q-item-section>
+                  <q-item-label>
+                     {{ item.name }} - ({{ item.artist }})
+                  </q-item-label>
+                </q-item-section>
+              </q-item>
+            </template>
+          </q-virtual-scroll>
+        </q-card-section>
+        <q-separator></q-separator>
+        <q-card-section class="q-mt-md">
+          <q-input
+            outlined
+            v-model="searchPlaylist"
+            label="Search..."
+            maxlength="12"
+            dense
+          >
+            <template v-slot:append>
+              <q-icon
+                :name="searchPlaylist !== '' ? 'close' : 'search'"
+                @click="searchPlaylist = ''"
+                class="cursor-pointer"
+              ></q-icon>
+            </template>
+          </q-input>
+        </q-card-section>
+      </q-card>
+    </div>
+    <div class="col-12 col-md-6">
+      <q-card class="col-12 col-md-6 full-height">
+        <q-card-section>
+          <p data-layout="headline">Playing next</p>
+          <q-virtual-scroll
+            data-layout="queue"
+            class="full-height"
+            :items="queue"
+            separator
+          >
+            <template v-slot="{ item, index }">
+              <q-item :key="index" dense clickable v-ripple>
+                <q-item-section>
+                  <q-item-label>
+                     {{ item.name }} - ({{ item.artist }})
+                  </q-item-label>
+                </q-item-section>
+              </q-item>
+            </template>
+          </q-virtual-scroll>
+        </q-card-section>
+      </q-card>
+    </div>
+  </div>
+  <q-dialog v-model="receive.dialogues.first" position="top">
+    <q-card class="q-pa-lg lnbits__dialog-card">
+      <q-card-section class="q-pa-none">
+        <div class="row">
+          <div class="col-4">
+            <img data-layout="cover" v-if="receive.image" :src="receive.image" />
+          </div>
+          <div class="col-8">
+
+            <strong data-layout="title">{{ receive.name }}</strong><br />
+            <strong data-layout="artist">{{ receive.artist }}</strong>
+          </div>
+        </div>
+      </q-card-section>
+      <br />
+      <div class="row q-mt-lg q-gutter-sm">
+        <q-btn outline color="grey" @click="getInvoice(receive.id)"
+          >Play for
+          <span v-text="formatBalance(price)"></span>
+        </q-btn>
+      </div>
+    </q-card>
+  </q-dialog>
+  <q-dialog
+    v-model="receive.dialogues.second"
+    position="top"
+    @hide="clearReceivePoll"
+  >
+    <q-card class="q-pa-lg lnbits__dialog-card">
+      <div class="text-center">
+        <lnbits-qrcode
+          :value="`lightning:${receive.paymentReq.toUpperCase()}`"
+        ></lnbits-qrcode>
+      </div>
+      <div class="row q-mt-lg q-gutter-sm">
+        <q-btn outline color="grey" @click="copyText(receive.paymentReq)"
+          >Copy invoice</q-btn
+        >
+      </div>
+    </q-card>
+  </q-dialog>
+</div>
+
+</div>
