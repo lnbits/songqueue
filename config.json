@@ -3,9 +3,9 @@
   "name": "Song Queue",
   "short_description": "Select tracks from Spotify playlists and queue settled Lightning requests.",
   "tile": "/ext-assets/songqueue/assets/icon.png",
-  "version": "0.1.0",
-  "min_lnbits_version": "1.7.1",
-  "warning": "Requires LNbits dev e3a66e8035a8708cae1614312dadfe57cd26d21e. Released 1.7.1 lacks atomic extension storage.",
+  "version": "0.1.1",
+  "min_lnbits_version": "1.8.0-rc1",
+  "warning": "Requires LNbits 1.8.0-rc1 or later. Released 1.7.1 lacks atomic extension storage.",
   "extension_type": "wasm",
   "contributors": [
     {
