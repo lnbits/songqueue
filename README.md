@@ -2,7 +2,7 @@
 
 A Rust WASM migration of [LNbits Jukebox](https://github.com/lnbits/jukebox/tree/4c484997257c40e3abdd1ca7964a8662ee5afb5b). The owner selects a playback device, playlists and a price in satoshis. A guest searches for a track and pays its invoice. Song Queue checks settlement and requests playback, keeping the provider's queue order and duplicate selections.
 
-**Requires LNbits dev [e3a66e8035a8708cae1614312dadfe57cd26d21e](https://github.com/lnbits/lnbits/commit/e3a66e8035a8708cae1614312dadfe57cd26d21e).** The numeric package floor matches the dev checkout. The released 1.7.1 lacks atomic storage. Start with a fresh installation. Existing Python records stay in Jukebox.
+**Requires LNbits 1.8.0-rc1 or later.** Verified against [LNbits core b8e160f74de0118bc2e0e25f7b905000c059d0a8](https://github.com/lnbits/lnbits/commit/b8e160f74de0118bc2e0e25f7b905000c059d0a8). This extension uses core support for transactional queue updates. Start with a fresh installation. Existing Python records stay in Jukebox.
 
 **Testing uses a simulated Spotify provider and isolated FakeWallet.** Check [Spotify's playback restrictions](https://developer.spotify.com/documentation/web-api/reference/add-to-queue), including restrictions on commercial streaming, and obtain any required rights before deployment. The test suite needs no provider account. Live provider approval, credentials and actual devices were outside the verification scope.
 
@@ -11,7 +11,7 @@ A Rust WASM migration of [LNbits Jukebox](https://github.com/lnbits/jukebox/tree
 
 ## Installation and access
 
-Check the attached `songqueue-0.1.0.zip` against `SHA256SUMS`. Use a development manifest pointing to that ZIP, approve the permissions below in the extension manager, activate and enable Song Queue. The integration suite performs these steps with a disposable manifest.
+Check the attached `songqueue-0.1.1.zip` against `SHA256SUMS`. Use a development manifest pointing to that ZIP, approve the permissions below in the extension manager, activate and enable Song Queue. The integration suite performs these steps with a disposable manifest.
 
 * Extension storage read, write and transactions keep the owner's settings, OAuth state and orders together. Protect database backups as secrets.
 * Wallet listing selects an owned receiving wallet. Public invoice creation is restricted to the saved order wallet. Invoice status and Lightning utilities verify the source, payment hash and amount. No spending grant is used.
